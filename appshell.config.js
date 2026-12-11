@@ -12,6 +12,11 @@ export default defineAppShellConfig({
   analytics: {
     requireConsent: false,
   },
+  socialAuth: {
+    enabled: true,
+    googleClientId: '71632020257-bunqshu7n4ein9v46amajmk21ts25b5p.apps.googleusercontent.com',
+    requestDriveScope: false,
+  },
   base: process.env.VITE_BASE_PATH || '/',
   manifest: {
     name: 'GA4 Projetos',

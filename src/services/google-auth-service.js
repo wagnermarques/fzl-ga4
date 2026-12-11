@@ -60,7 +60,12 @@ function loadGsi() {
 
 export const googleAuth = {
   clientId() {
-    return import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID ?? ''
+    return (
+      import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID ||
+      import.meta.env.VITE_APPSHELL_SOCIAL_AUTH_GOOGLE_CLIENT_ID ||
+      (typeof __APPSHELL_CONFIG__ !== 'undefined' ? __APPSHELL_CONFIG__?.socialAuth?.googleClientId : '') ||
+      ''
+    )
   },
 
   isConfigured() {
